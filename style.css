@@ -1,0 +1,124 @@
+/* Source Sans 3 (Adobe, SIL OFL 1.1, see fonts/LICENSE.md), self-hosted: no third-party requests. */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/SourceSans3VF-Upright.woff2") format("woff2");
+  font-weight: 200 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/SourceSans3VF-Italic.woff2") format("woff2");
+  font-weight: 200 900; font-style: italic; font-display: swap;
+}
+:root {
+  --bg: #ffffff;
+  --text: #1f2328;
+  --muted: #5b6470;
+  --accent: #004f90;
+  --rule: #004f90;
+  --chip-bg: #eef4fa;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1419;
+    --text: #e6e9ed;
+    --muted: #9aa4af;
+    --accent: #6cb2f0;
+    --rule: #34587a;
+    --chip-bg: #18222c;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.55 "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header { text-align: center; margin-bottom: 2.25rem; }
+h1 {
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(2.2rem, 6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.location { margin: 0.5rem 0 0; color: var(--muted); }
+.location span { white-space: nowrap; }
+h1 a { color: inherit; }
+h1 a:hover { text-decoration: none; }
+.links {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0; padding: 0; list-style: none;
+}
+.links li { margin: 0; }
+.icon, .button {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 2.5rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  transition: background-color 0.15s, color 0.15s;
+}
+.icon { width: 2.5rem; }
+.icon svg { width: 1.2rem; height: 1.2rem; }
+.button { padding: 0 1.1rem; font-weight: 600; }
+.icon:hover, .button:hover, .icon:focus-visible, .button:focus-visible {
+  background: var(--accent); color: var(--bg); text-decoration: none;
+}
+.label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+section { margin-top: 2rem; }
+h2 {
+  display: flex; align-items: center; gap: 0.6rem;
+  margin: 0 0 0.9rem;
+  color: var(--accent);
+  font-size: 1.45rem; font-weight: 700;
+}
+h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+.entry { margin-bottom: 1.25rem; }
+.entry-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 0.25rem 1.5rem; flex-wrap: wrap;
+}
+.entry-title { font-weight: 700; }
+.entry-title .sub { font-weight: 400; }
+.entry-when { color: var(--muted); white-space: nowrap; font-size: 0.95rem; }
+.entry-when .meta::after { content: " · "; }
+.summary { margin: 0.15rem 0 0; color: var(--muted); }
+ul { margin: 0.35rem 0 0; padding-left: 1.2rem; }
+li { margin: 0.2rem 0; }
+li::marker { color: var(--accent); }
+p { margin: 0; }
+/* Running prose (home intro, blog posts) needs space between paragraphs; CV entries don't. */
+#about p + p, .post p + p { margin-top: 0.9rem; }
+/* The first line of the home intro is the headline. */
+#about p:first-child { font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+
+.skills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.skills li { margin: 0; padding: 0.15rem 0.6rem; border-radius: 6px; background: var(--chip-bg); font-size: 0.95rem; }
+
+footer { margin-top: 3rem; text-align: center; color: var(--muted); font-size: 0.85rem; font-style: italic; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  main { padding: 2rem 1rem 3rem; }
+  .entry-head { flex-direction: column; }
+}
+@media print {
+  :root { --bg: #fff; --text: #000; --muted: #444; --accent: #004f90; --rule: #004f90; --chip-bg: #fff; }
+  .button, footer, .icon svg { display: none; }
+  .icon { width: auto; height: auto; border: 0; }
+  .label { position: static; width: auto; height: auto; clip-path: none; }
+  main { padding: 0; }
+  .entry { break-inside: avoid; }
+}
